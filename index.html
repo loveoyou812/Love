@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #050102;
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite alternate;
+  }
+  .glow1 { width: 320px; height: 320px; background: #ff2e55; top: -80px; left: -80px; }
+  .glow2 { width: 260px; height: 260px; background: #ff6b8a; bottom: -70px; right: -70px; animation-delay: 2s; }
+  .glow3 { width: 220px; height: 220px; background: #b3003b; top: 45%; right: -60px; animation-delay: 4s; }
+  @keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(20px, -25px) scale(1.1); }
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .screen.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .screen.leaving {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .heart-top {
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin: 0 auto 30px auto;
+    transform: translateX(20px);
+    animation: none;
+    filter: drop-shadow(0 0 40px rgba(255, 46, 85, 0.95));
+  }
+
+  .big-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 36px;
+    line-height: 1.35;
+    background: linear-gradient(90deg, #ff2e55, #ffb3c1, #ff2e55);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+    text-shadow: 0 0 30px rgba(255, 46, 85, 0.4);
+    max-width: 600px;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    opacity: 0.6;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+    font-weight: 600;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.9; }
+  }
+
+  .love-text {
+    font-size: 21px;
+    line-height: 1.7;
+    max-width: 600px;
+    font-weight: 400;
+    color: #f8f0f2;
+    text-shadow: 0 0 20px rgba(255, 46, 85, 0.25);
+    padding: 0 10px;
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+
+  #s2.active .love-text {
+    animation: dropText 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes dropText {
+    0% { opacity: 0; transform: translateY(-120px) scale(0.95); }
+    60% { opacity: 1; transform: translateY(10px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .heart-wrap {
+    position: relative;
+    width: min(86vw, 420px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transform: translateX(30px);
+  }
+  .heart-big {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+    animation: beat 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 55px rgba(255, 46, 85, 1));
+  }
+  .heart-big:active { transform: scale(0.92); }
+
+  .tap-label {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(0,0,0,0.85);
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .tap-label.hide { opacity: 0; }
+
+  .inside-word {
+    position: absolute;
+    top: 47%;
+    left: 42%;
+    transform: translate(-50%, -50%) scale(0.85);
+    width: 58%;
+    font-size: clamp(16px, 3.6vw, 22px);
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 1.35;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    text-shadow: 0 0 14px rgba(0,0,0,0.75);
+  }
+  .inside-word.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .inside-word span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: wordIn 0.5s ease forwards;
+    margin-right: 4px;
+  }
+  @keyframes wordIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .particle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff4d6d;
+    box-shadow: 0 0 14px #ff2e55;
+    pointer-events: none;
+    animation: fly 1.6s ease-out forwards;
+  }
+  @keyframes fly {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-glow glow1"></div>
+  <div class="bg-glow glow2"></div>
+  <div class="bg-glow glow3"></div>
+
+  <div class="screen active" id="s1">
+    <svg class="heart-top" viewBox="0 0 32 29.6">
+      <defs>
+        <radialGradient id="gradTop" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff6b6b"/>
+          <stop offset="60%" stop-color="#ff2e55"/>
+          <stop offset="100%" stop-color="#c9183a"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#gradTop)" d="M16,28.8l-2.2-2C5.8,19.5,0,14.2,0,7.7C0,2.4,4.1,0,7.7,0c2.1,0,4.1,1,5.4,2.6C14.2,1,16.2,0,18.3,0 C21.9,0,26,2.4,26,7.7c0,6.5-5.8,11.8-13.8,19.1L16,28.8z"/>
+      <ellipse cx="9" cy="6.5" rx="3.2" ry="2.2" fill="rgba(255,255,255,0.35)" transform="rotate(-30 9 6.5)"/>
+      <ellipse cx="20.5" cy="5.5" rx="2.4" ry="1.6" fill="rgba(255,255,255,0.25)" transform="rotate(25 20.5 5.5)"/>
+    </svg>
+    <div class="big-text">Я тебя очень сильно люблю</div>
+    <div class="hint">Нажми и смотри дальше</div>
+  </div>
+
+  <div class="screen" id="s2">
+    <div class="love-text">
+      Сижу каждый день думаю о тебе. И понимаю, что люблю тебя пиздец как сильно. Прям вот реально сильно. Не знаю, как это ещё сказать. Ты у меня самая охуенная, и я не представляю, нахуя мне вообще жизнь без тебя. Вот просто люблю и тебя и все, самая лучшая супервумен 🫶🦸🏻‍♀️
+    </div>
+    <div class="hint">Нажми и смотри дальше</div>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="heart-wrap">
+      <svg class="heart-big" viewBox="0 0 32 29.6" id="heartSvg">
+        <defs>
+          <radialGradient id="grad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff6b6b"/>
+            <stop offset="60%" stop-color="#ff2e55"/>
+            <stop offset="100%" stop-color="#c9183a"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#grad)" d="M16,28.8l-2.2-2C5.8,19.5,0,14.2,0,7.7C0,2.4,4.1,0,7.7,0c2.1,0,4.1,1,5.4,2.6C14.2,1,16.2,0,18.3,0 C21.9,0,26,2.4,26,7.7c0,6.5-5.8,11.8-13.8,19.1L16,28.8z"/>
+        <ellipse cx="9" cy="6.5" rx="3.2" ry="2.2" fill="rgba(255,255,255,0.35)" transform="rotate(-30 9 6.5)"/>
+        <ellipse cx="20.5" cy="5.5" rx="2.4" ry="1.6" fill="rgba(255,255,255,0.25)" transform="rotate(25 20.5 5.5)"/>
+      </svg>
+      <div class="tap-label" id="tapLabel">Нажми</div>
+      <div class="inside-word" id="insideWord"></div>
+    </div>
+  </div>
+
+<script>
+  const s1 = document.getElementById('s1');
+  const s2 = document.getElementById('s2');
+  const s3 = document.getElementById('s3');
+  const heartSvg = document.getElementById('heartSvg');
+  const tapLabel = document.getElementById('tapLabel');
+  const insideWord = document.getElementById('insideWord');
+
+  function go(from, to) {
+    from.classList.add('leaving');
+    setTimeout(() => {
+      from.classList.remove('active', 'leaving');
+      to.classList.add('active');
+    }, 700);
+  }
+
+  s1.addEventListener('click', () => go(s1, s2));
+  s2.addEventListener('click', () => go(s2, s3));
+
+  heartSvg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    tapLabel.classList.add('hide');
+    heartSvg.style.animation = 'none';
+    heartSvg.style.transform = 'scale(1.04)';
+
+    const text = 'помни, я тебя очень сильно люблю ❤';
+    insideWord.innerHTML = '';
+    text.split(' ').forEach((word, i) => {
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.style.animationDelay = (i * 0.08) + 's';
+      insideWord.appendChild(span);
+    });
+    insideWord.classList.add('show');
+
+    const wrap = document.querySelector('.heart-wrap');
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * 140;
+      p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      p.style.left = '50%';
+      p.style.top = '50%';
+      p.style.background = i % 2 ? '#ff8fa3' : '#ff2e55';
+      wrap.appendChild(p);
+      setTimeout(() => p.remove(), 1700);
+    }
+  });
+</script>
+
+</body>
+</html>
